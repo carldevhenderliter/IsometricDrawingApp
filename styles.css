@@ -1,0 +1,110 @@
+:root {
+  --bg: #f7f4ef;
+  --grid: #d9d3c7;
+  --ink: #2c2c2c;
+  --accent: #d97a2b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 20%, #ffffff, #efe7db 60%, #e8ddcf 100%);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  background: #fff7eb;
+  z-index: 2;
+}
+
+.toolbar {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.toolbar-tools {
+  border-top: 1px solid #e3d6c4;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+.tool-button {
+  appearance: none;
+  border: 1px solid #d6c5ae;
+  background: #ffffff;
+  color: var(--ink);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.tool-button:active {
+  transform: translateY(1px);
+}
+
+.tool-button.is-active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(217, 122, 43, 0.3);
+}
+
+.tool-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+.canvas-wrap {
+  flex: 1;
+  display: flex;
+}
+
+#canvas {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  background: transparent;
+}
+
+#grid line {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+
+#draw-layer line,
+#draw-layer path,
+.symbol path {
+  stroke: var(--ink);
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#draw-layer {
+  pointer-events: none;
+}
+
+#grid {
+  pointer-events: none;
+}

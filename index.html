@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Isometric Plumbing Sketch</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="canvas-wrap">
+      <svg id="canvas" role="img" aria-label="Isometric drawing canvas">
+        <g id="grid" aria-hidden="true"></g>
+        <g id="draw-layer"></g>
+      </svg>
+    </main>
+
+    <footer class="toolbar toolbar-tools" aria-label="Drawing tools">
+      <button class="tool-button is-active" data-tool="line" type="button">Line</button>
+      <button class="tool-button" data-tool="line-free" type="button">Free straight line</button>
+      <button class="tool-button" data-tool="free" type="button">Free draw</button>
+      <div class="toolbar-spacer" aria-hidden="true"></div>
+      <button class="tool-button" id="undo" type="button">Undo</button>
+      <button class="tool-button" id="redo" type="button">Redo</button>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
